@@ -42,6 +42,11 @@ class TestValidator(unittest.TestCase):
         self.assertFalse(result.is_valid)
         self.assertIsNotNone(result.error_message)
 
+    def test_ad_type(self):
+        result = self.validator.validate(self._make_signal("IA", "A/D"))
+        self.assertTrue(result.is_valid)
+        self.assertTrue(result.found_in_adms)
+
     def test_empty_sigla(self):
         result = self.validator.validate(self._make_signal("", "A"))
         self.assertFalse(result.is_valid)

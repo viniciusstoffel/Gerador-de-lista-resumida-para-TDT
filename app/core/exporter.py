@@ -1,8 +1,8 @@
 from pathlib import Path
-from app.models.output_row import AnalogOutputRow, DiscreteOutputRow
+from app.models.output_row import AnalogOutputRow, DiscreteOutputRow, AdOutputRow
 from app.core.error_handler import ErrorHandler
 from app.services.excel_writer import ExcelWriter
-from app.utils.constants import OUTPUT_ANALOG_COLS, OUTPUT_DISCRETE_COLS, ERROR_SHEET_COLS
+from app.utils.constants import OUTPUT_ANALOG_COLS, OUTPUT_DISCRETE_COLS, OUTPUT_AD_COLS, ERROR_SHEET_COLS
 from app.core import logger as log
 
 
@@ -16,6 +16,7 @@ class Exporter:
         analog_rows: list[AnalogOutputRow],
         discrete_rows: list[DiscreteOutputRow],
         error_handler: ErrorHandler,
+        ad_rows: list[AdOutputRow] | None = None,
     ):
         log.info(f"Exportando {len(analog_rows)} sinais analógicos...")
         if analog_rows:
@@ -32,6 +33,22 @@ class Exporter:
                 for r in discrete_rows
             ]
             self._writer.create_sheet("Discreto", OUTPUT_DISCRETE_COLS, discrete_data)
+
+        if ad_rows:
+            log.info(f"Exportando {len(ad_rows)} sinais analógicos discretos...")
+            ad_data = [
+                [
+                    r.sigla,
+                    r.nome,
+                    r.escala or "",
+                    r.index_dnp3 or "",
+                    r.index_dnp3_entrada or "",
+                    r.index_dnp3_comando or "",
+                    r.aor,
+                ]
+                for r in ad_rows
+            ]
+            self._writer.create_sheet("Analogico Discreto", OUTPUT_AD_COLS, ad_data)
 
         if error_handler.has_errors:
             log.info(f"Exportando {error_handler.count} erros...")

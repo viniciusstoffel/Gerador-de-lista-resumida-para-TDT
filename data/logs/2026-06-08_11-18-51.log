@@ -1,0 +1,24 @@
+2026-06-08 11:18:51 [INFO] ============================================================
+2026-06-08 11:18:51 [INFO] INICIANDO PROCESSAMENTO TDT
+2026-06-08 11:18:51 [INFO] Input:  C:\Users\vinic\Documents\programing\Projeto_TDT
+2026-06-08 11:18:51 [INFO] Output: C:\Users\vinic\Documents\programing\Projeto_TDT\output\lista_resumida_Projeto_TDT_2026-06-08_11-18-51.xlsx
+2026-06-08 11:18:51 [INFO] ADMS:   C:\Users\vinic\Documents\programing\Projeto_TDT\Pontos Padrao ADMS_v1.xlsx
+2026-06-08 11:18:51 [INFO] ============================================================
+2026-06-08 11:18:51 [INFO] Carregando base ADMS: Pontos Padrao ADMS_v1.xlsx
+2026-06-08 11:18:51 [INFO] Base ADMS carregada: 2798 siglas, 98 mapeamentos DE->PARA
+2026-06-08 11:18:51 [ERROR] Erro ao ler input: openpyxl does not support  file format, please check you can open it with Excel first. Supported formats are: .xlsx,.xlsm,.xltx,.xltm
+Traceback (most recent call last):
+  File "c:\Users\vinic\Documents\programing\Projeto_TDT\app\core\pipeline.py", line 87, in run
+    input_reader = ExcelReader(str(input_path))
+  File "c:\Users\vinic\Documents\programing\Projeto_TDT\app\services\excel_reader.py", line 10, in __init__
+    self._wb = load_workbook(str(self.file_path), data_only=data_only)
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vinic\AppData\Roaming\Python\Python314\site-packages\openpyxl\reader\excel.py", line 346, in load_workbook
+    reader = ExcelReader(filename, read_only, keep_vba,
+                         data_only, keep_links, rich_text)
+  File "C:\Users\vinic\AppData\Roaming\Python\Python314\site-packages\openpyxl\reader\excel.py", line 123, in __init__
+    self.archive = _validate_archive(fn)
+                   ~~~~~~~~~~~~~~~~~^^^^
+  File "C:\Users\vinic\AppData\Roaming\Python\Python314\site-packages\openpyxl\reader\excel.py", line 93, in _validate_archive
+    raise InvalidFileException(msg)
+openpyxl.utils.exceptions.InvalidFileException: openpyxl does not support  file format, please check you can open it with Excel first. Supported formats are: .xlsx,.xlsm,.xltx,.xltm

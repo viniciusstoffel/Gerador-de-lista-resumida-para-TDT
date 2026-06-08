@@ -9,7 +9,7 @@ from app.core.matcher import Matcher
 from app.core.exporter import Exporter
 from app.core.error_handler import ErrorHandler
 from app.models.signal import Signal
-from app.models.output_row import AnalogOutputRow, DiscreteOutputRow
+from app.models.output_row import AnalogOutputRow, DiscreteOutputRow, AdOutputRow
 from app.rules.signal_rules import SignalRules
 from app.utils.text_utils import safe_str
 from app.core import logger as log
@@ -123,6 +123,10 @@ class Pipeline:
                 valid_signals.append(signal)
                 self._update_status(f"✓ {signal.sigla} encontrado", idx + 1, total)
                 log.info(f"OK   [{signal.modulo}] {signal.sigla} ({signal.tipo})")
+            elif signal.is_ad:
+                valid_signals.append(signal)
+                self._update_status(f"✓ {signal.sigla} (A/D, sem ADMS)", idx + 1, total)
+                log.info(f"A/D  [{signal.modulo}] {signal.sigla} - incluído sem match ADMS")
             else:
                 self._error_handler.add_signal_error(signal, result.error_message or "Não encontrado na base ADMS")
                 self._update_status(f"✗ {signal.sigla} não encontrado", idx + 1, total)
@@ -139,6 +143,7 @@ class Pipeline:
         self._update_status("Montando linhas de output...", 80, 100)
         analog_rows: list[AnalogOutputRow] = []
         discrete_rows: list[DiscreteOutputRow] = []
+        ad_rows: list[AdOutputRow] = []
 
         for disc, cmd in pairs:
             if disc and disc.is_analog:
@@ -161,6 +166,18 @@ class Pipeline:
                     if cmd.control_code:
                         pass
                 discrete_rows.append(row)
+            elif disc and disc.is_ad:
+                row = AdOutputRow(
+                    sigla=disc.sigla,
+                    nome=disc.nome,
+                    escala=disc.escala,
+                    index_dnp3=disc.index_dnp3,
+                    index_dnp3_entrada=disc.index_dnp3,
+                    index_dnp3_comando=disc.index_dnp3,
+                )
+                if cmd and cmd.index_dnp3:
+                    row.index_dnp3_comando = cmd.index_dnp3
+                ad_rows.append(row)
             elif cmd and cmd.is_command:
                 discrete_rows.append(DiscreteOutputRow(
                     sigla=cmd.sigla,
@@ -170,11 +187,12 @@ class Pipeline:
 
         log.info(f"Linhas analógicas: {len(analog_rows)}")
         log.info(f"Linhas discretas: {len(discrete_rows)}")
+        log.info(f"Linhas A/D: {len(ad_rows)}")
 
         self._update_status("Exportando...", 90, 100)
         try:
             exporter = Exporter(output_path)
-            exporter.export(analog_rows, discrete_rows, self._error_handler)
+            exporter.export(analog_rows, discrete_rows, self._error_handler, ad_rows=ad_rows)
         except Exception as e:
             log.exception(f"Erro ao exportar: {e}")
             return False, len(valid_signals), self._error_handler.count, output_path

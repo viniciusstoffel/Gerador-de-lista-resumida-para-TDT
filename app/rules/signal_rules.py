@@ -3,7 +3,7 @@
 
 
 class SignalRules:
-    VALID_TYPES = {"A", "C", "D"}
+    VALID_TYPES = {"A", "C", "D", "A/D"}
 
     @staticmethod
     def is_valid_type(tipo: str) -> bool:

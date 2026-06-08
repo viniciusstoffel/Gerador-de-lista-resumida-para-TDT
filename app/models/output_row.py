@@ -18,3 +18,14 @@ class DiscreteOutputRow:
     index_dnp3_entrada: Optional[str] = None
     index_dnp3_comando: Optional[str] = None
     aor: str = "Trans"
+
+
+@dataclass
+class AdOutputRow:
+    sigla: str
+    nome: str
+    escala: Optional[str] = None
+    index_dnp3: Optional[str] = None
+    index_dnp3_entrada: Optional[str] = None
+    index_dnp3_comando: Optional[str] = None
+    aor: str = "Trans"

@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 from pathlib import Path
 from typing import Optional
+from datetime import datetime
 import ttkbootstrap as tb
 from ttkbootstrap.constants import *
 
@@ -113,7 +114,8 @@ class MainWindow:
             messagebox.showerror("Erro", "Selecione uma pasta de output válida.")
             return
 
-        output_file = Path(output_path) / f"lista_resumida_{Path(input_path).stem}.xlsx"
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        output_file = Path(output_path) / f"lista_resumida_{Path(input_path).stem}_{timestamp}.xlsx"
 
         self._config_service.set_last_input_dir(str(Path(input_path).parent))
         self._config_service.set_last_output_dir(output_path)

@@ -25,6 +25,7 @@ class Matcher:
     def detect_pair(self, signals: list[Signal]) -> list[Tuple[Optional[Signal], Optional[Signal]]]:
         analogs = [s for s in signals if s.is_analog]
         discrete_signals = [s for s in signals if s.is_discrete]
+        ad_signals = [s for s in signals if s.is_ad]
         command_signals = {s.sigla.upper(): s for s in signals if s.is_command}
         pairs: list[Tuple[Optional[Signal], Optional[Signal]]] = []
         for s in analogs:
@@ -37,6 +38,13 @@ class Matcher:
                 used_commands.add(ds.sigla.upper())
             else:
                 pairs.append((ds, None))
+        for ads in ad_signals:
+            cmd = command_signals.get(ads.sigla.upper())
+            if cmd:
+                pairs.append((ads, cmd))
+                used_commands.add(ads.sigla.upper())
+            else:
+                pairs.append((ads, None))
         for s in signals:
             if s.is_command and s.sigla.upper() not in used_commands:
                 pairs.append((None, s))

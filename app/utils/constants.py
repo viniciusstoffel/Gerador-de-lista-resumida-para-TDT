@@ -17,7 +17,7 @@ CONFIG_DIR = APP_DIR / "config"
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
 MAPPINGS_FILE = CONFIG_DIR / "mappings.json"
 
-SIGNAL_TYPES = {"A": "Analógico", "C": "Comando", "D": "Discreto"}
+SIGNAL_TYPES = {"A": "Analógico", "C": "Comando", "D": "Discreto", "A/D": "Analógico Discreto"}
 
 INPUT_HEADER_KEYWORDS = [
     "UTILIZADO?",
@@ -55,6 +55,16 @@ OUTPUT_ANALOG_COLS = ["SIGLA SINAL", "NOME", "Escala", "INDEX DNP3", "AOR"]
 OUTPUT_DISCRETE_COLS = [
     "SIGLA SINAL",
     "NOME",
+    "INDEX DNP3 - Entrada",
+    "INDEX DNP3 - Comando",
+    "AOR",
+]
+
+OUTPUT_AD_COLS = [
+    "SIGLA SINAL",
+    "NOME",
+    "Escala",
+    "INDEX DNP3",
     "INDEX DNP3 - Entrada",
     "INDEX DNP3 - Comando",
     "AOR",

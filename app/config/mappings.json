@@ -2,12 +2,14 @@
   "signal_type_map": {
     "A": "Analogico",
     "C": "Comando",
-    "D": "Discreto"
+    "D": "Discreto",
+    "A/D": "Analogico Discreto"
   },
   "aor_default": "Trans",
   "output_sheet_names": {
     "analog": "Analogicos",
     "discrete": "Discreto",
+    "ad": "Analogico Discreto",
     "errors": "Erros"
   }
 }

@@ -30,5 +30,57 @@ class TestMatcher(unittest.TestCase):
         self.assertEqual(name, "CORRENTE FASE A")
 
 
+class TestMatcherAD(unittest.TestCase):
+    def setUp(self):
+        self.adms_siglas = {"TR1", "XCBR"}
+        self.adms_names = {}
+        self.de_para = {}
+        self.matcher = Matcher(self.adms_siglas, self.adms_names, self.de_para)
+
+    def _make_signal(self, sigla, tipo, modulo="AL"):
+        from app.models.signal import Signal
+        return Signal(
+            sheet_name="Test", row=1, utilizado="SIM",
+            subestacao="IMA", modulo=modulo, equipamento="DJ",
+            tipo=tipo, descricao="Teste", sigla=sigla, nome="Nome",
+        )
+
+    def test_ad_detected(self):
+        signals = [self._make_signal("TR1", "A/D")]
+        pairs = self.matcher.detect_pair(signals)
+        self.assertEqual(len(pairs), 1)
+        disc, cmd = pairs[0]
+        self.assertIsNotNone(disc)
+        self.assertTrue(disc.is_ad)
+        self.assertIsNone(cmd)
+
+    def test_ad_with_command(self):
+        signals = [
+            self._make_signal("XCBR", "A/D"),
+            self._make_signal("XCBR", "C"),
+        ]
+        pairs = self.matcher.detect_pair(signals)
+        self.assertEqual(len(pairs), 1)
+        disc, cmd = pairs[0]
+        self.assertIsNotNone(disc)
+        self.assertTrue(disc.is_ad)
+        self.assertIsNotNone(cmd)
+        self.assertTrue(cmd.is_command)
+
+    def test_ad_unpaired_command(self):
+        signals = [
+            self._make_signal("XCBR", "A/D"),
+            self._make_signal("DJF1", "C"),
+        ]
+        pairs = self.matcher.detect_pair(signals)
+        disc, cmd = pairs[0]
+        self.assertIsNotNone(disc)
+        self.assertTrue(disc.is_ad)
+        self.assertIsNone(cmd)
+        _, orphan = pairs[1]
+        self.assertIsNotNone(orphan)
+        self.assertTrue(orphan.is_command)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 from app.core.exporter import Exporter
 from app.core.error_handler import ErrorHandler
-from app.models.output_row import AnalogOutputRow, DiscreteOutputRow
+from app.models.output_row import AnalogOutputRow, DiscreteOutputRow, AdOutputRow
 
 
 class TestExporter(unittest.TestCase):
@@ -43,6 +43,26 @@ class TestExporter(unittest.TestCase):
         self.assertIn("Discreto", wb.sheetnames)
         ws = wb["Discreto"]
         self.assertEqual(ws.cell(row=2, column=1).value, "XCBR")
+        wb.close()
+
+    def test_export_ad(self):
+        error_handler = ErrorHandler()
+        exporter = Exporter(self.output_path)
+        ad_rows = [
+            AdOutputRow(
+                sigla="TR1", nome="TAP TR", escala="1",
+                index_dnp3="100", index_dnp3_entrada="100",
+                index_dnp3_comando="101",
+            ),
+        ]
+        exporter.export([], [], error_handler, ad_rows=ad_rows)
+        self.assertTrue(self.output_path.exists())
+        wb = load_workbook(self.output_path)
+        self.assertIn("Analogico Discreto", wb.sheetnames)
+        ws = wb["Analogico Discreto"]
+        self.assertEqual(ws.cell(row=2, column=1).value, "TR1")
+        self.assertEqual(ws.cell(row=1, column=4).value, "INDEX DNP3")
+        self.assertEqual(ws.cell(row=1, column=7).value, "AOR")
         wb.close()
 
     def test_export_with_errors(self):

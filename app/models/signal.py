@@ -36,3 +36,7 @@ class Signal:
     @property
     def is_discrete(self) -> bool:
         return self.tipo.upper() == "D"
+
+    @property
+    def is_ad(self) -> bool:
+        return self.tipo.upper() == "A/D"
