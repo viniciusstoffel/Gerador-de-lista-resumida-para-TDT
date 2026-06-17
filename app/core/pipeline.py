@@ -149,6 +149,7 @@ class Pipeline:
             if disc and disc.is_analog:
                 analog_rows.append(AnalogOutputRow(
                     sigla=disc.sigla,
+                    modulo=disc.modulo,
                     nome=disc.nome,
                     escala=disc.escala,
                     index_dnp3=disc.index_dnp3,
@@ -156,6 +157,7 @@ class Pipeline:
             elif disc and disc.is_discrete:
                 row = DiscreteOutputRow(
                     sigla=disc.sigla,
+                    modulo=disc.modulo,
                     nome=disc.nome,
                     index_dnp3_comando=disc.index_dnp3,
                     index_dnp3_entrada=disc.index_dnp3,
@@ -169,6 +171,7 @@ class Pipeline:
             elif disc and disc.is_ad:
                 row = AdOutputRow(
                     sigla=disc.sigla,
+                    modulo=disc.modulo,
                     nome=disc.nome,
                     escala=disc.escala,
                     index_dnp3=disc.index_dnp3,
@@ -181,6 +184,7 @@ class Pipeline:
             elif cmd and cmd.is_command:
                 discrete_rows.append(DiscreteOutputRow(
                     sigla=cmd.sigla,
+                    modulo=cmd.modulo,
                     nome=cmd.nome,
                     index_dnp3_comando=cmd.index_dnp3,
                 ))

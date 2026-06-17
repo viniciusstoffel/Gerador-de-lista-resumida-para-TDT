@@ -26,26 +26,26 @@ class Matcher:
         analogs = [s for s in signals if s.is_analog]
         discrete_signals = [s for s in signals if s.is_discrete]
         ad_signals = [s for s in signals if s.is_ad]
-        command_signals = {s.sigla.upper(): s for s in signals if s.is_command}
+        command_signals = {s.composite_key: s for s in signals if s.is_command}
         pairs: list[Tuple[Optional[Signal], Optional[Signal]]] = []
         for s in analogs:
             pairs.append((s, None))
         used_commands = set()
         for ds in discrete_signals:
-            cmd = command_signals.get(ds.sigla.upper())
+            cmd = command_signals.get(ds.composite_key)
             if cmd:
                 pairs.append((ds, cmd))
-                used_commands.add(ds.sigla.upper())
+                used_commands.add(ds.composite_key)
             else:
                 pairs.append((ds, None))
         for ads in ad_signals:
-            cmd = command_signals.get(ads.sigla.upper())
+            cmd = command_signals.get(ads.composite_key)
             if cmd:
                 pairs.append((ads, cmd))
-                used_commands.add(ads.sigla.upper())
+                used_commands.add(ads.composite_key)
             else:
                 pairs.append((ads, None))
         for s in signals:
-            if s.is_command and s.sigla.upper() not in used_commands:
+            if s.is_command and s.composite_key not in used_commands:
                 pairs.append((None, s))
         return pairs

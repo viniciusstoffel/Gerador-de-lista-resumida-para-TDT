@@ -6,6 +6,7 @@ from typing import Optional
 class AnalogOutputRow:
     sigla: str
     nome: str
+    modulo: str = ""
     escala: Optional[str] = None
     index_dnp3: Optional[str] = None
     aor: str = "Trans"
@@ -15,6 +16,7 @@ class AnalogOutputRow:
 class DiscreteOutputRow:
     sigla: str
     nome: str
+    modulo: str = ""
     index_dnp3_entrada: Optional[str] = None
     index_dnp3_comando: Optional[str] = None
     aor: str = "Trans"
@@ -24,6 +26,7 @@ class DiscreteOutputRow:
 class AdOutputRow:
     sigla: str
     nome: str
+    modulo: str = ""
     escala: Optional[str] = None
     index_dnp3: Optional[str] = None
     index_dnp3_entrada: Optional[str] = None

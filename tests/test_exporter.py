@@ -61,8 +61,9 @@ class TestExporter(unittest.TestCase):
         self.assertIn("Analogico Discreto", wb.sheetnames)
         ws = wb["Analogico Discreto"]
         self.assertEqual(ws.cell(row=2, column=1).value, "TR1")
-        self.assertEqual(ws.cell(row=1, column=4).value, "INDEX DNP3")
-        self.assertEqual(ws.cell(row=1, column=7).value, "AOR")
+        self.assertEqual(ws.cell(row=1, column=2).value, "MÓDULO")
+        self.assertEqual(ws.cell(row=1, column=5).value, "INDEX DNP3")
+        self.assertEqual(ws.cell(row=1, column=8).value, "AOR")
         wb.close()
 
     def test_export_with_errors(self):

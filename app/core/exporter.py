@@ -21,7 +21,7 @@ class Exporter:
         log.info(f"Exportando {len(analog_rows)} sinais analógicos...")
         if analog_rows:
             analog_data = [
-                [r.sigla, r.nome, r.escala or "", r.index_dnp3 or "", r.aor]
+                [r.sigla, r.modulo, r.nome, r.escala or "", r.index_dnp3 or "", r.aor]
                 for r in analog_rows
             ]
             self._writer.create_sheet("Analogicos", OUTPUT_ANALOG_COLS, analog_data)
@@ -29,7 +29,7 @@ class Exporter:
         log.info(f"Exportando {len(discrete_rows)} sinais discretos...")
         if discrete_rows:
             discrete_data = [
-                [r.sigla, r.nome, r.index_dnp3_entrada or "", r.index_dnp3_comando or "", r.aor]
+                [r.sigla, r.modulo, r.nome, r.index_dnp3_entrada or "", r.index_dnp3_comando or "", r.aor]
                 for r in discrete_rows
             ]
             self._writer.create_sheet("Discreto", OUTPUT_DISCRETE_COLS, discrete_data)
@@ -39,6 +39,7 @@ class Exporter:
             ad_data = [
                 [
                     r.sigla,
+                    r.modulo,
                     r.nome,
                     r.escala or "",
                     r.index_dnp3 or "",
